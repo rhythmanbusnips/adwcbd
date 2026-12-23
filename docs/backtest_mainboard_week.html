@@ -1,0 +1,172 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>主板限定选股回测报告 · 2026-11-02 ~ 2026-11-06</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#243447;
+background:#f5f7fa;margin:0;padding:0;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 28px 60px}
+h1{font-size:26px;margin:0 0 6px;color:#12395f}
+.sub{color:#6b7c8d;font-size:13px;margin-bottom:26px}
+h2{font-size:18px;margin:34px 0 12px;padding-left:10px;border-left:4px solid #2563a8;color:#12395f}
+h3{font-size:14px;margin:20px 0 8px;color:#2c4a68}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px 20px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+th,td{padding:8px 10px;border-bottom:1px solid #edf1f5;text-align:left}
+th{background:#f0f4f9;color:#3c536b;font-weight:600;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#fafcff}
+.up{color:#c0392b} .down{color:#1e8449} .flat{color:#6b7c8d}
+.kpi{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+.kpi>div{flex:1;min-width:180px;background:#fff;border:1px solid #e2e8f0;
+border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:22px;font-weight:700;color:#12395f;margin-top:4px}
+.kpi .k{font-size:11.5px;color:#6b7c8d}
+.note{background:#fff8e8;border-left:4px solid #e0a800;padding:12px 16px;
+font-size:12.5px;border-radius:6px;margin:14px 0}
+.warn{background:#fdeeee;border-left:4px solid #c0392b;padding:12px 16px;
+font-size:12.5px;border-radius:6px;margin:14px 0}
+code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:12px}
+ul{margin:8px 0 8px 18px;padding:0} li{margin:5px 0;font-size:13px}
+.foot{margin-top:36px;font-size:11.5px;color:#8a98a6;border-top:1px solid #e2e8f0;padding-top:14px}
+</style></head><body><div class="wrap">
+
+<h1>主板限定选股 · 上一周回测报告</h1>
+<div class="sub">信号区间 2026-11-02 ~ 2026-11-06（5 个交易日） · 评估截止 2026-11-09
+ · 生成于 2026-11-09 16:58:45 · 数据源：东方财富 push2his 日K（前复权 fqt=1），本地缓存 data/cache/backtest/</div>
+
+<div class="card">
+<h2 style="margin-top:0;border:0;padding:0">执行摘要</h2>
+<p style="font-size:13.5px;margin:6px 0">
+在「仅主板」新口径下，上周 5 个交易日日均产生
+<strong>227</strong>
+只信号股（T+1 累计 1138 个「信号-日」观测）。
+T+1 等权组合收益 <strong class="up">+0.00%</strong>，
+同期主板池等权基准 <strong class="up">+0.27%</strong>，
+超额 <strong class="down">-0.27%</strong>。</p>
+<p style="font-size:13.5px;margin:10px 0 6px;background:#fdeeee;padding:9px 12px;border-radius:6px">
+<strong>更关键的结论：本周为普涨反弹周，5 个价量策略整体跑输基准。</strong>
+主板池等权基准 T+3 达 <strong class="up">+1.90%</strong>，
+信号组合仅 <strong>+1.02%</strong>，
+超额 <strong class="down">-0.88%</strong>；
+且持有越久跑输越多（T+1 -0.27% → T+3 -0.88%），
+符合「突破/动量信号在普涨初期追高、后续动能衰减」的特征。</p>
+<p style="font-size:13.5px;margin:6px 0">
+板块口径层面：与全 A 旧口径（T+1 超额 -0.16%）相比，收窄到主板后超额<strong>走弱</strong>，
+差额 <strong class="down">-0.10%</strong>；三档口径 T+3 超额几乎一致
+（-0.88% / -0.83% / -0.82%），
+<strong>板块范围不是本周效果的主因</strong>。</p>
+</div>
+
+<div class="kpi">
+<div><div class="k">主板池股票数（新口径）</div><div class="v">
+2272</div></div>
+<div><div class="k">主板 T+1 超额</div><div class="v down">-0.27%</div></div>
+<div><div class="k">全A T+1 超额</div><div class="v down">-0.16%</div></div>
+<div><div class="k">口径差（新-旧）</div><div class="v down">-0.10%</div></div>
+</div>
+
+<h2>一、回测设计</h2>
+<div class="card">
+<ul>
+<li><strong>数据</strong>：东财 <code>push2his</code> 前复权日 K，每只 250 根，
+覆盖至 2026-11-09。本地缓存 <code>data/cache/backtest/</code>，
+本次可用 5223 / 5223 只。</li>
+<li><strong>股票池</strong>：当前实时快照全沪深 A 股 5223 只，
+按 <code>config.BOARD_SCOPES</code> 分三档；北交所在数据源入口已剔除。</li>
+<li><strong>信号日</strong>：2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06，即最新交易日之前的 5 个交易日。</li>
+<li><strong>前视控制</strong>：T 日横截面只取 <code>kl[:T+1]</code> 重建
+（均线、20 日高点、量比、区间涨幅、60 日分位全部只用 T 及之前数据）；
+未来价格仅用于计算 T+h 收益，不参与信号生成。</li>
+<li><strong>组合</strong>：每个策略当日命中股票等权；「全部信号」为各策略命中去重后的并集。
+基准为<strong>该口径池内全部样本</strong>的等权平均收益。</li>
+<li><strong>收益</strong>：<code>close[T+h]/close[T]-1</code>，按个股自身交易日序列取第 h 根，
+停牌与数据不足自动剔除；不含手续费、滑点与涨跌停不可成交约束。</li>
+</ul>
+</div>
+
+<div class="warn"><strong>口径与数据局限（必读）</strong>
+<ul>
+<li><strong>低估值优质策略不参评</strong>：历史 PE / PB / 总市值无法从公开日 K 接口取得，
+伪造会污染结论，因此本次只回测 5 个价量类策略（海龟突破、均线多头放量、强势缩量回踩、
+资金异动、相对强度 RPS）。线上该策略命中数最多，故本报告<strong>不代表完整工作台的综合收益</strong>。</li>
+<li><strong>量比口径差异</strong>：线上用东财 f10 交易所口径（盘中折算），历史不可得；
+回测统一用 K 线派生「当日量 / 前 5 日均量」，会低估盘中放量信号。
+结论以三档口径<strong>同方法横向对比</strong>为准，不与线上实时命中数直接对齐。</li>
+<li><strong>幸存者偏差</strong>：股票池取自当前快照，已退市/长期停牌股不在池内，
+结果偏乐观。</li>
+<li><strong>单周窗口</strong>：仅 5 个信号日，T+3 只有 3 个有效信号日、T+5 只有 1 个，
+样本量小，统计显著性弱；结论只描述这一周，不可外推。</li>
+<li><strong>收盘价成交假设</strong>：以 T 日收盘生成信号并按收盘价成交，实盘无法完全复制。</li>
+</ul></div>
+
+<h2>二、主结果：三档板块口径 × 持有期（全部信号去重）</h2>
+<table><thead><tr><th>板块口径</th><th>持有期</th><th>有效信号日</th><th>信号样本(累计)</th>
+<th>组合收益</th><th>池内基准</th><th>超额</th><th>绝对胜率</th><th>跑赢基准率</th></tr></thead>
+<tbody><tr><td>仅主板（新口径）</td><td class='num'>T+1</td><td class='num'>5</td><td class='num'>1138</td><td class='num up'>+0.00%</td><td class='num up'>+0.27%</td><td class='num down'><b>-0.27%</b></td><td class='num'>43.3%</td><td class='num'>42.4%</td></tr><tr><td>仅主板（新口径）</td><td class='num'>T+2</td><td class='num'>4</td><td class='num'>954</td><td class='num up'>+0.00%</td><td class='num up'>+0.82%</td><td class='num down'><b>-0.82%</b></td><td class='num'>44.7%</td><td class='num'>35.4%</td></tr><tr><td>仅主板（新口径）</td><td class='num'>T+3</td><td class='num'>3</td><td class='num'>663</td><td class='num up'>+1.02%</td><td class='num up'>+1.90%</td><td class='num down'><b>-0.88%</b></td><td class='num'>56.3%</td><td class='num'>32.7%</td></tr><tr><td>仅主板（新口径）</td><td class='num'>T+5</td><td class='num'>1</td><td class='num'>225</td><td class='num up'>+1.83%</td><td class='num up'>+1.81%</td><td class='num up'><b>+0.02%</b></td><td class='num'>63.6%</td><td class='num'>37.8%</td></tr><tr><td>主板含002</td><td class='num'>T+1</td><td class='num'>5</td><td class='num'>1587</td><td class='num up'>+0.11%</td><td class='num up'>+0.28%</td><td class='num down'><b>-0.17%</b></td><td class='num'>44.9%</td><td class='num'>44.3%</td></tr><tr><td>主板含002</td><td class='num'>T+2</td><td class='num'>4</td><td class='num'>1343</td><td class='num up'>+0.13%</td><td class='num up'>+0.85%</td><td class='num down'><b>-0.71%</b></td><td class='num'>46.5%</td><td class='num'>36.5%</td></tr><tr><td>主板含002</td><td class='num'>T+3</td><td class='num'>3</td><td class='num'>906</td><td class='num up'>+1.23%</td><td class='num up'>+2.06%</td><td class='num down'><b>-0.83%</b></td><td class='num'>58.1%</td><td class='num'>33.3%</td></tr><tr><td>主板含002</td><td class='num'>T+5</td><td class='num'>1</td><td class='num'>297</td><td class='num up'>+2.03%</td><td class='num up'>+2.04%</td><td class='num down'><b>-0.01%</b></td><td class='num'>64.3%</td><td class='num'>40.4%</td></tr><tr><td>全A（旧口径）</td><td class='num'>T+1</td><td class='num'>5</td><td class='num'>2349</td><td class='num up'>+0.03%</td><td class='num up'>+0.20%</td><td class='num down'><b>-0.16%</b></td><td class='num'>44.7%</td><td class='num'>45.0%</td></tr><tr><td>全A（旧口径）</td><td class='num'>T+2</td><td class='num'>4</td><td class='num'>2003</td><td class='num up'>+0.16%</td><td class='num up'>+0.83%</td><td class='num down'><b>-0.67%</b></td><td class='num'>45.5%</td><td class='num'>39.0%</td></tr><tr><td>全A（旧口径）</td><td class='num'>T+3</td><td class='num'>3</td><td class='num'>1295</td><td class='num up'>+1.63%</td><td class='num up'>+2.45%</td><td class='num down'><b>-0.82%</b></td><td class='num'>59.5%</td><td class='num'>34.4%</td></tr><tr><td>全A（旧口径）</td><td class='num'>T+5</td><td class='num'>1</td><td class='num'>424</td><td class='num up'>+1.94%</td><td class='num up'>+2.11%</td><td class='num down'><b>-0.17%</b></td><td class='num'>63.7%</td><td class='num'>40.3%</td></tr></tbody></table>
+<div class="card"><h3 style="margin-top:0">T+1 超额对比（红涨绿跌）</h3><svg viewBox='0 0 500 310' width='100%' style='max-width:520px'><style>.sv{font:12px sans-serif;font-weight:600}.sl{font:11px sans-serif;fill:#5b6b7c}.ax{stroke:#d5dde6;stroke-width:1}</style><line x1='40' y1='140' x2='470' y2='140' class='ax'/><text x='8' y='144' class='sl'>0</text><rect x='70' y='140.0' width='90' height='100.0' fill='#1e8449' rx='3'/><text x='115.0' y='258.0' text-anchor='middle' class='sv' fill='#1e8449'>-0.27%</text><text x='115.0' y='282' text-anchor='middle' class='sl'>仅主板（新口径）</text><rect x='200' y='140.0' width='90' height='63.7' fill='#1e8449' rx='3'/><text x='245.0' y='221.7' text-anchor='middle' class='sv' fill='#1e8449'>-0.17%</text><text x='245.0' y='282' text-anchor='middle' class='sl'>主板含002</text><rect x='330' y='140.0' width='90' height='61.9' fill='#1e8449' rx='3'/><text x='375.0' y='219.9' text-anchor='middle' class='sv' fill='#1e8449'>-0.16%</text><text x='375.0' y='282' text-anchor='middle' class='sl'>全A（旧口径）</text></svg></div>
+<div class="note">「有效信号日」= 该持有期能取到完整 T+h 收盘价的<strong>去重交易日数</strong>
+（T+1 为 5 日、T+2 为 4 日、T+3 为 3 日、T+5 为 1 日）；
+「信号样本(累计)」= 各信号日「全部信号(去重)」命中股票数之和，是「信号-日」观测数，
+同一股票在不同日会重复计入，并非独立股票数。
+T+5 仅 1 日可用，
+样本过少，<strong>不作为结论依据</strong>。</div>
+
+<h2>三、策略分解（仅主板新口径）</h2>
+<table><thead><tr><th>策略</th><th>持有期</th><th>样本数</th><th>组合收益</th><th>超额</th><th>绝对胜率</th></tr></thead>
+<tbody><tr><td>全部信号（去重）</td><td class='num'>T+1</td><td class='num'>1138</td><td class='num up'>+0.00%</td><td class='num down'><b>-0.27%</b></td><td class='num'>43.3%</td></tr><tr><td>全部信号（去重）</td><td class='num'>T+3</td><td class='num'>663</td><td class='num up'>+1.02%</td><td class='num down'><b>-0.88%</b></td><td class='num'>56.3%</td></tr><tr><td>海龟突破</td><td class='num'>T+1</td><td class='num'>734</td><td class='num down'>-0.08%</td><td class='num down'><b>-0.40%</b></td><td class='num'>43.5%</td></tr><tr><td>海龟突破</td><td class='num'>T+3</td><td class='num'>433</td><td class='num up'>+0.51%</td><td class='num down'><b>-1.37%</b></td><td class='num'>51.5%</td></tr><tr><td>均线多头放量</td><td class='num'>T+1</td><td class='num'>266</td><td class='num up'>+0.26%</td><td class='num down'><b>-0.16%</b></td><td class='num'>49.6%</td></tr><tr><td>均线多头放量</td><td class='num'>T+3</td><td class='num'>194</td><td class='num up'>+1.16%</td><td class='num down'><b>-0.97%</b></td><td class='num'>63.4%</td></tr><tr><td>强势缩量回踩</td><td class='num'>T+1</td><td class='num'>26</td><td class='num up'>+2.17%</td><td class='num up'><b>+2.12%</b></td><td class='num'>69.2%</td></tr><tr><td>强势缩量回踩</td><td class='num'>T+3</td><td class='num'>11</td><td class='num up'>+5.73%</td><td class='num up'><b>+3.52%</b></td><td class='num'>72.7%</td></tr><tr><td>资金异动</td><td class='num'>T+1</td><td class='num'>79</td><td class='num down'>-0.50%</td><td class='num down'><b>-0.44%</b></td><td class='num'>32.9%</td></tr><tr><td>资金异动</td><td class='num'>T+3</td><td class='num'>46</td><td class='num up'>+1.69%</td><td class='num down'><b>-0.83%</b></td><td class='num'>67.4%</td></tr><tr><td>相对强度 RPS</td><td class='num'>T+1</td><td class='num'>477</td><td class='num down'>-0.14%</td><td class='num down'><b>-0.35%</b></td><td class='num'>40.0%</td></tr><tr><td>相对强度 RPS</td><td class='num'>T+3</td><td class='num'>268</td><td class='num up'>+1.22%</td><td class='num down'><b>-0.69%</b></td><td class='num'>53.4%</td></tr></tbody></table>
+
+<h2>四、逐日 T+1 超额明细</h2>
+<table><thead><tr><th>信号日</th><th>仅主板（新口径）</th><th>主板含002</th><th>全A（旧口径）</th></tr></thead>
+<tbody><tr><td>2026-11-02</td><td class='num up'>+0.71%</td><td class='num up'>+0.74%</td><td class='num up'>+0.78%</td></tr><tr><td>2026-11-03</td><td class='num down'>-2.25%</td><td class='num down'>-2.18%</td><td class='num down'>-2.60%</td></tr><tr><td>2026-11-04</td><td class='num down'>-0.11%</td><td class='num down'>-0.15%</td><td class='num down'>-0.14%</td></tr><tr><td>2026-11-05</td><td class='num up'>+0.15%</td><td class='num up'>+0.36%</td><td class='num up'>+0.36%</td></tr><tr><td>2026-11-06</td><td class='num up'>+0.20%</td><td class='num up'>+0.32%</td><td class='num up'>+0.35%</td></tr></tbody></table>
+
+<h2>五、结论与建议</h2>
+<div class="card">
+<p style="font-size:13.5px"><strong>1. 板块口径：收窄到主板没有带来超额改善。</strong>
+仅主板 T+1 超额 <strong class="down">-0.27%</strong>，
+全 A 旧口径 <strong class="down">-0.16%</strong>，
+收窄到主板后超额<strong>走弱</strong> -0.10%；T+3 三档口径分别为
+-0.88% / -0.83% / -0.82%，
+差异极小。板块范围收窄不改变策略逻辑，仅通过剔除板块的收益贡献与池内 60 日涨幅分位重排产生微弱影响，
+<strong>不是本周效果的主因</strong>。</p>
+
+<p style="font-size:13.5px"><strong>2. 真正的问题是策略在普涨周整体跑输等权基准。</strong>
+本周主板池等权基准 T+3 为 <strong class="up">+1.90%</strong>，
+信号组合 +1.02%，超额 -0.88%；
+从 T+1（-0.27%）到 T+3 超额持续走负，
+符合「突破/动量信号在普涨初期集中命中已拉升个股、后续动能衰减」的特征。</p>
+
+<p style="font-size:13.5px"><strong>3. 单日归因：结论稳健性弱。</strong>
+2026-11-03 单日 T+1 超额
+<strong class="down">-2.25%</strong>，
+几乎贡献全周负超额；剔除该日后其余 4 日平均 T+1 超额
+<strong class="up">+0.24%</strong>（转正）。
+仅 5 个信号日，不足以把「跑输」归因为策略长期失效，更可能是单日风格切换所致。</p>
+
+<p style="font-size:13.5px"><strong>4. 策略分解（严格主板口径）：</strong>
+海龟突破样本最大（T+1 n=734）且 T+3 超额
+<strong class="down">-1.37%</strong>，
+是组合主要拖累；均线多头放量 / 相对强度 RPS / 资金异动 的 T+1 超额分别为
+-0.16% / -0.35% / -0.44%，均为负。
+唯一显著正超额的是<strong>强势缩量回踩</strong>（T+1 +2.12%、
+T+3 +3.52%），但 T+1 仅 26 个、
+T+3 仅 11 个信号-日观测，<strong>样本过小，不可据此调参</strong>。</p>
+
+<p style="font-size:13.5px"><strong>5. 与前次回测的口径差异（勿直接比较）：</strong>
+2026-11-05 的抽样回测中「资金异动」曾是唯一持续正超额策略，本次为负。
+差异来自三处：(a) 本次用全市场 5223 只而非 488 只抽样；
+(b) 历史量比统一用 K 线派生「当日量/前 5 日均量」，线上 f10 交易所口径不可得；
+(c) 本周为普涨反弹而非弱市震荡。窗口、股票池与量比口径均不同，两者结论不可互证。</p>
+
+<p style="font-size:13.5px"><strong>6. 下一步建议：</strong>
+① 用同一脚本把窗口扩到 8~12 周，覆盖上涨/下跌/震荡多种市况，再判定板块口径优劣；
+② 增加按「基准收益正负」的分市况分组，区分「策略失效」与「普涨市天然不利于选股」；
+③ 补齐历史 PE/PB/总市值后纳入低估值优质策略，报告才能代表工作台完整收益；
+④ 若确要优化，优先收紧海龟突破的追高条件（如加入 3 日回撤或偏离 MA20 上限），
+而非继续调整板块范围。</p>
+</div>
+
+<div class="foot">本报告由 <code>tools/backtest.py</code> 自动生成 ·
+所有数值均来自本地缓存的真实日 K，无估算或填充 ·
+明细数据见 <code>data/cache/backtest_result.json</code></div>
+</div></body></html>

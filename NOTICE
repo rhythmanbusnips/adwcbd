@@ -1,0 +1,22 @@
+A股智能选股工作台 (Stock-choser)
+Copyright 2026 1206673983-cmd
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file in the project root for the full license text.
+
+--------------------------------------------------------------------------
+Third-party notices
+--------------------------------------------------------------------------
+
+This product bundles Apache ECharts 5.5.0 (static/vendor/echarts.min.js),
+software developed by The Apache Software Foundation (http://www.apache.org/)
+and licensed under the Apache License, Version 2.0.
+
+The original ASF license header embedded in echarts.min.js is preserved
+unmodified. A copy of the Apache License 2.0 is provided at
+static/vendor/LICENSE-2.0.txt; further details are in
+static/vendor/NOTICE.md.
+
+Market data is retrieved at runtime from public endpoints operated by
+Sina, Tencent and Eastmoney. This license does not grant any right to use
+those upstream data services; users must comply with their respective terms.
